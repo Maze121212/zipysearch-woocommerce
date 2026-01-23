@@ -38,6 +38,15 @@ if ( ! defined( 'ABSPATH' ) ) {
             <li>
                 <?php
                 printf(
+                    /* translators: %s: Link to ZipySearch registration */
+                    esc_html__( 'Create your free account on %s. A free plan with 10,000 searches/month is included.', 'zipysearch' ),
+                    '<a href="https://search.zipybot.com/register" target="_blank">ZipySearch</a>'
+                );
+                ?>
+            </li>
+            <li>
+                <?php
+                printf(
                     /* translators: %s: Link to ZipySearch dashboard */
                     esc_html__( 'Log in to your %s to get your Account ID and API Key.', 'zipysearch' ),
                     '<a href="https://search.zipybot.com" target="_blank">ZipySearch dashboard</a>'
