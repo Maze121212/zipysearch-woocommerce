@@ -1,0 +1,151 @@
+/**
+ * ZipySearch Admin Styles
+ *
+ * @package ZipySearch
+ */
+
+.zipysearch-admin {
+    max-width: 800px;
+}
+
+.zipysearch-admin h1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.zipysearch-logo {
+    height: 32px;
+    width: auto;
+}
+
+/* Instructions */
+.zipysearch-instructions {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-left: 4px solid #2271b1;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.zipysearch-instructions h2 {
+    margin-top: 0;
+    font-size: 16px;
+    color: #1d2327;
+}
+
+.zipysearch-instructions ol {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.zipysearch-instructions li {
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.zipysearch-instructions li:last-child {
+    margin-bottom: 0;
+}
+
+/* Export URL */
+.zipysearch-export-url-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.zipysearch-export-url-wrapper code {
+    background: #f0f0f1;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    max-width: 500px;
+    overflow-x: auto;
+    white-space: nowrap;
+    display: block;
+}
+
+/* Help Section */
+.zipysearch-help {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    padding: 15px 20px;
+    margin-top: 20px;
+}
+
+.zipysearch-help h2 {
+    margin-top: 0;
+    font-size: 16px;
+    color: #1d2327;
+}
+
+.zipysearch-help p {
+    margin-bottom: 8px;
+}
+
+.zipysearch-help p:last-child {
+    margin-bottom: 0;
+}
+
+/* Form Styles */
+.zipysearch-admin .form-table th {
+    width: 200px;
+    padding-top: 20px;
+}
+
+.zipysearch-admin .form-table td {
+    padding-top: 15px;
+}
+
+.zipysearch-admin .form-table input[type="text"],
+.zipysearch-admin .form-table input[type="password"] {
+    width: 350px;
+}
+
+.zipysearch-admin .description {
+    color: #646970;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+/* Toggle Button */
+#zipysearch-toggle-api-key {
+    margin-left: 5px;
+}
+
+/* Success Message */
+.zipysearch-admin .notice {
+    margin: 15px 0;
+}
+
+/* Section Headers */
+.zipysearch-admin h2.title {
+    font-size: 1.3em;
+    margin: 1em 0;
+    padding-top: 1em;
+    border-top: 1px solid #c3c4c7;
+}
+
+.zipysearch-admin h2.title:first-of-type {
+    border-top: none;
+    padding-top: 0;
+}
+
+/* Responsive */
+@media screen and (max-width: 782px) {
+    .zipysearch-admin .form-table th {
+        width: auto;
+    }
+
+    .zipysearch-admin .form-table input[type="text"],
+    .zipysearch-admin .form-table input[type="password"] {
+        width: 100%;
+    }
+
+    .zipysearch-export-url-wrapper code {
+        max-width: 100%;
+    }
+}
