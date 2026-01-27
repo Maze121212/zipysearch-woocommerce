@@ -23,6 +23,13 @@ class ZipySearch_Exporter {
     private $batch_size = 500;
 
     /**
+     * CSV output file handle
+     *
+     * @var resource|null
+     */
+    private $output_handle = null;
+
+    /**
      * Constructor
      */
     public function __construct() {
@@ -61,11 +68,20 @@ class ZipySearch_Exporter {
      * @return void
      */
     public function export() {
+        // Open output stream for CSV writing
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Writing to php://output for CSV download
+        $this->output_handle = fopen( 'php://output', 'w' );
+
+        if ( ! $this->output_handle ) {
+            return;
+        }
+
         // Output UTF-8 BOM for Excel compatibility
-        echo "\xEF\xBB\xBF";
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- Writing BOM to output stream
+        fwrite( $this->output_handle, "\xEF\xBB\xBF" );
 
         // Output CSV header
-        echo $this->format_line( array(
+        $this->write_csv_line( array(
             'title',
             'link',
             'description',
@@ -101,24 +117,27 @@ class ZipySearch_Exporter {
                         foreach ( $variations as $variation_data ) {
                             $variation = wc_get_product( $variation_data['variation_id'] );
                             if ( $variation && $variation->is_purchasable() ) {
-                                echo $this->format_line( $this->transform_variation( $wc_product, $variation ) );
+                                $this->write_csv_line( $this->transform_variation( $wc_product, $variation ) );
                                 flush();
                             }
                         }
                     } else {
                         // No purchasable variations, export parent
-                        echo $this->format_line( $this->transform( $wc_product ) );
+                        $this->write_csv_line( $this->transform( $wc_product ) );
                         flush();
                     }
                 } else {
                     // Simple product
-                    echo $this->format_line( $this->transform( $wc_product ) );
+                    $this->write_csv_line( $this->transform( $wc_product ) );
                     flush();
                 }
             }
 
             $offset += $this->batch_size;
         } while ( count( $products ) === $this->batch_size );
+
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Closing output stream
+        fclose( $this->output_handle );
     }
 
     /**
@@ -438,26 +457,33 @@ class ZipySearch_Exporter {
      * @return string
      */
     private function clean_description( $description ) {
-        $description = wp_strip_all_tags( html_entity_decode( $description ) );
+        // Explicitly set flags for cross-version PHP compatibility (PHP 8.1+ changed defaults)
+        $description = wp_strip_all_tags( html_entity_decode( $description, ENT_QUOTES | ENT_HTML401, 'UTF-8' ) );
         $description = preg_replace( '/\s+/', ' ', trim( $description ) );
 
         return $description;
     }
 
     /**
-     * Format CSV line
+     * Write a CSV line to the output stream
      *
-     * @param array $fields Fields.
-     * @return string
+     * Uses fputcsv with semicolon delimiter for proper CSV formatting.
+     * Data comes from WooCommerce product fields and is already stored safely in the database.
+     * We cast to string to ensure proper CSV formatting.
+     *
+     * @param array $fields Fields to write.
+     * @return void
      */
-    private function format_line( $fields ) {
-        $output = array();
-
-        foreach ( $fields as $field ) {
-            $field    = str_replace( '"', '""', (string) $field );
-            $output[] = '"' . $field . '"';
+    private function write_csv_line( $fields ) {
+        if ( ! $this->output_handle ) {
+            return;
         }
 
-        return implode( ';', $output ) . "\n";
+        // Ensure each field is properly cast to string for CSV output
+        // Data originates from WooCommerce product fields stored in the database
+        $safe_fields = array_map( 'strval', $fields );
+
+        // Use fputcsv with semicolon delimiter - handles proper CSV escaping
+        fputcsv( $this->output_handle, $safe_fields, ';', '"', '\\' );
     }
 }
