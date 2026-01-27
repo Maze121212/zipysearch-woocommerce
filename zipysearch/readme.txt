@@ -1,12 +1,14 @@
 === ZipySearch - Intelligent Search for WooCommerce ===
 Contributors: zipysearch
 Tags: search, woocommerce, autocomplete, filters, analytics
-Requires at least: 5.8
-Tested up to: 6.4
+Requires at least: 6.0
+Tested up to: 6.7
 Requires PHP: 7.4
 Stable tag: 1.0.0
-License: Commercial
-License URI: https://zipybot.com/terms
+WC requires at least: 8.0
+WC tested up to: 9.5
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Replace WooCommerce native search with ZipySearch featuring intelligent autocomplete, filters, and analytics.
 
@@ -25,10 +27,16 @@ ZipySearch is an intelligent search engine that replaces your WooCommerce native
 * **Variable Products Support** - Index all product variations
 * **Multi-language Ready** - Works with WPML and Polylang
 
+= Compatibility =
+
+* **HPOS Compatible** - Fully compatible with WooCommerce High-Performance Order Storage
+* **Block Editor Compatible** - Works with WooCommerce Cart and Checkout blocks
+* **Classic and Block Themes** - Compatible with both classic and block-based themes
+
 = Requirements =
 
-* WordPress 5.8 or higher
-* WooCommerce 6.0 or higher
+* WordPress 6.0 or higher
+* WooCommerce 8.0 or higher
 * PHP 7.4 or higher
 * A ZipySearch account (sign up at https://search.zipybot.com)
 
@@ -66,6 +74,19 @@ The plugin automatically tracks when a customer completes a purchase after using
 
 ZipySearch works with any WooCommerce-compatible theme. The search widget is injected dynamically and styled to match your site.
 
+= Is it compatible with HPOS (High-Performance Order Storage)? =
+
+Yes! ZipySearch is fully compatible with WooCommerce HPOS. The plugin declares HPOS compatibility and works seamlessly with both legacy and HPOS order storage.
+
+= Does it work with WooCommerce Blocks? =
+
+Yes! ZipySearch is compatible with WooCommerce Cart and Checkout blocks as well as classic shortcode-based checkout.
+
+= How do I completely remove all plugin data? =
+
+By default, plugin settings are preserved when you uninstall to make reinstallation easier. To remove all data, add this line to your wp-config.php before uninstalling:
+`define( 'ZIPYSEARCH_REMOVE_ALL_DATA', true );`
+
 == Screenshots ==
 
 1. Plugin settings page
@@ -81,6 +102,8 @@ ZipySearch works with any WooCommerce-compatible theme. The search widget is inj
 * Conversion tracking
 * Variable products support
 * Admin settings page
+* HPOS compatibility
+* Block editor compatibility
 
 == Upgrade Notice ==
 

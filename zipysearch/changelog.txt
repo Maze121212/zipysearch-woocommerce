@@ -1,0 +1,15 @@
+*** ZipySearch Changelog ***
+
+2025-01-27 - version 1.0.0
+* Added - Intelligent autocomplete search widget
+* Added - Product export via secure REST API endpoint
+* Added - Variable products support with individual variation indexing
+* Added - Faceted search filtering (brand, category, price, color)
+* Added - Conversion tracking on order confirmation
+* Added - Admin settings page under WooCommerce menu
+* Added - Automatic product synchronization with ZipySearch
+* Added - HPOS (High-Performance Order Storage) compatibility
+* Added - Block editor compatibility (Cart and Checkout blocks)
+* Added - Multi-language support (i18n ready)
+* Added - Debug mode for troubleshooting
+* Added - Secure token-based export URL with regeneration option

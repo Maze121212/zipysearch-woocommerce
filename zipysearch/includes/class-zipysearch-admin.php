@@ -110,7 +110,7 @@ class ZipySearch_Admin {
         // Input selector
         register_setting( 'zipysearch', 'zipysearch_input_selector', array(
             'type'              => 'string',
-            'sanitize_callback' => 'sanitize_text_field',
+            'sanitize_callback' => array( $this, 'sanitize_css_selector' ),
             'default'           => '.search-field',
         ) );
         add_settings_field(
@@ -175,6 +175,28 @@ class ZipySearch_Admin {
     }
 
     /**
+     * Sanitize CSS selector
+     *
+     * Validates and sanitizes a CSS selector to prevent XSS attacks.
+     *
+     * @since 1.0.0
+     * @param string $selector CSS selector.
+     * @return string Sanitized selector or default value.
+     */
+    public function sanitize_css_selector( $selector ) {
+        $selector = sanitize_text_field( $selector );
+
+        // Allow only safe CSS selector characters
+        // Valid: alphanumeric, hyphen, underscore, dot, hash, space, brackets, colon, comma
+        if ( preg_match( '/^[a-zA-Z0-9\s\.\#\-\_\[\]\=\"\'\:\,\>\+\~\*]+$/', $selector ) ) {
+            return $selector;
+        }
+
+        // Return default if invalid
+        return '.search-field';
+    }
+
+    /**
      * Enqueue admin assets
      *
      * @param string $hook Page hook.
@@ -214,7 +236,8 @@ class ZipySearch_Admin {
         }
 
         // Show success message after save
-        if ( isset( $_GET['settings-updated'] ) && 'true' === $_GET['settings-updated'] ) {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Nonce verified by settings API
+        if ( isset( $_GET['settings-updated'] ) && 'true' === sanitize_text_field( wp_unslash( $_GET['settings-updated'] ) ) ) {
             // Sync with ZipySearch API
             $this->sync_with_zipysearch();
         }
@@ -307,7 +330,7 @@ class ZipySearch_Admin {
             <?php esc_html_e( 'This URL is used to export your products to ZipySearch. It is automatically configured when you save your settings.', 'zipysearch' ); ?>
         </p>
         <p style="margin-top: 10px;">
-            <a href="<?php echo esc_url( admin_url( 'admin-post.php?action=zipysearch_regenerate_token' ) ); ?>"
+            <a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=zipysearch_regenerate_token' ), 'zipysearch_regenerate_token', '_wpnonce' ) ); ?>"
                class="button button-secondary"
                onclick="return confirm('<?php esc_attr_e( 'Are you sure you want to regenerate the export token? The old URL will no longer work.', 'zipysearch' ); ?>');">
                 <?php esc_html_e( 'Regenerate Token', 'zipysearch' ); ?>
@@ -389,7 +412,12 @@ class ZipySearch_Admin {
      * Regenerate export token
      */
     public function regenerate_token() {
-        // Check nonce and permissions
+        // Check nonce
+        if ( ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'zipysearch_regenerate_token' ) ) {
+            wp_die( esc_html__( 'Security check failed. Please try again.', 'zipysearch' ) );
+        }
+
+        // Check permissions
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
             wp_die( esc_html__( 'You do not have permission to perform this action.', 'zipysearch' ) );
         }

@@ -3,6 +3,7 @@
  * ZipySearch Widget class
  *
  * @package ZipySearch
+ * @since 1.0.0
  */
 
 // Exit if accessed directly
@@ -12,20 +13,29 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * ZipySearch Widget class
+ *
+ * Handles the injection of the ZipySearch widget on the frontend.
+ *
+ * @since 1.0.0
  */
 class ZipySearch_Widget {
 
     /**
      * Constructor
+     *
+     * @since 1.0.0
      */
     public function __construct() {
-        add_action( 'wp_head', array( $this, 'inject_widget' ), 99 );
+        add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_widget_scripts' ), 99 );
     }
 
     /**
-     * Inject widget script in frontend
+     * Enqueue widget scripts on frontend
+     *
+     * @since 1.0.0
+     * @return void
      */
-    public function inject_widget() {
+    public function enqueue_widget_scripts() {
         // Check if widget is enabled
         if ( ! ZipySearch::is_widget_enabled() ) {
             return;
@@ -42,24 +52,43 @@ class ZipySearch_Widget {
             return;
         }
 
-        $input_selector = ZipySearch::get_input_selector();
-        $debug          = ZipySearch::is_debug_enabled();
-        $api_url        = ZIPYSEARCH_API_URL;
+        $api_url = ZIPYSEARCH_API_URL;
 
-        ?>
-<script src="<?php echo esc_url( $api_url ); ?>/widget/zipysearch.min.js" defer></script>
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    if (typeof ZipySearch !== 'undefined') {
-        ZipySearch.init({
-            inputSelector: <?php echo wp_json_encode( $input_selector ); ?>,
-            apiUrl: <?php echo wp_json_encode( $api_url ); ?>,
-            tenant: <?php echo wp_json_encode( $tenant ); ?><?php if ( $debug ) : ?>,
-            debug: true<?php endif; ?>
-        });
-    }
-});
-</script>
-        <?php
+        // Enqueue the external widget script
+        wp_enqueue_script(
+            'zipysearch-widget',
+            $api_url . '/widget/zipysearch.min.js',
+            array(),
+            ZIPYSEARCH_VERSION,
+            array(
+                'strategy' => 'defer',
+                'in_footer' => true,
+            )
+        );
+
+        // Prepare configuration
+        $config = array(
+            'inputSelector' => ZipySearch::get_input_selector(),
+            'apiUrl'        => $api_url,
+            'tenant'        => $tenant,
+        );
+
+        if ( ZipySearch::is_debug_enabled() ) {
+            $config['debug'] = true;
+        }
+
+        // Localize script with configuration
+        wp_localize_script( 'zipysearch-widget', 'zipysearchConfig', $config );
+
+        // Add inline script to initialize the widget
+        wp_add_inline_script(
+            'zipysearch-widget',
+            'document.addEventListener("DOMContentLoaded", function() {
+                if (typeof ZipySearch !== "undefined" && typeof zipysearchConfig !== "undefined") {
+                    ZipySearch.init(zipysearchConfig);
+                }
+            });',
+            'after'
+        );
     }
 }

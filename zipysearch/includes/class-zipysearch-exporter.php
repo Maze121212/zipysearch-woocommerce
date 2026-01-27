@@ -56,8 +56,14 @@ class ZipySearch_Exporter {
 
     /**
      * Export products to CSV
+     *
+     * @since 1.0.0
+     * @return void
      */
     public function export() {
+        // Output UTF-8 BOM for Excel compatibility
+        echo "\xEF\xBB\xBF";
+
         // Output CSV header
         echo $this->format_line( array(
             'title',

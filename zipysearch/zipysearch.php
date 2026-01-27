@@ -6,13 +6,14 @@
  * Version: 1.0.0
  * Author: ZipySearch
  * Author URI: https://zipybot.com
- * License: Commercial license
+ * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: zipysearch
  * Domain Path: /languages
- * Requires at least: 5.8
+ * Requires at least: 6.0
  * Requires PHP: 7.4
- * WC requires at least: 6.0
- * WC tested up to: 8.5
+ * WC requires at least: 8.0
+ * WC tested up to: 9.5
  *
  * @package ZipySearch
  */
