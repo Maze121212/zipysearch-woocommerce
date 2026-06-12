@@ -3,7 +3,7 @@
  * Plugin Name: ZipySearch
  * Plugin URI: https://zipybot.com/zipysearch
  * Description: Intelligent search engine for WooCommerce. Replace native search with ZipySearch featuring autocomplete, filters and analytics.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: ZipySearch
  * Author URI: https://zipybot.com
  * License: GPL-2.0-or-later
@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Plugin constants
-define( 'ZIPYSEARCH_VERSION', '1.0.0' );
+define( 'ZIPYSEARCH_VERSION', '1.0.1' );
 define( 'ZIPYSEARCH_PLUGIN_FILE', __FILE__ );
 define( 'ZIPYSEARCH_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ZIPYSEARCH_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

@@ -146,6 +146,8 @@ https://votre-site.com/wp-json/zipysearch/v1/export?token=VOTRE_TOKEN
 | `color` | Couleur (si disponible) |
 | `qt_vendu` | Nombre de ventes |
 | `stocks` | Quantité en stock |
+| `reference` | SKU du produit (UGS) |
+| `barcode` | Code-barres GTIN/UPC/EAN/ISBN (si disponible) |
 
 ### Produits variables
 

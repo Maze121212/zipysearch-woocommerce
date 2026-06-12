@@ -1,5 +1,8 @@
 *** ZipySearch Changelog ***
 
+2026-06-12 - version 1.0.1
+* Added - SKU (reference) and barcode (GTIN/UPC/EAN/ISBN) columns in the CSV export, with parent fallback for variations (parity with PrestaShop 1.0.5)
+
 2025-01-27 - version 1.0.0
 * Added - Intelligent autocomplete search widget
 * Added - Product export via secure REST API endpoint

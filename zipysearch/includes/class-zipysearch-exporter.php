@@ -95,6 +95,8 @@ class ZipySearch_Exporter {
             'qt_vendu',
             'id_model',
             'stocks',
+            'reference',
+            'barcode',
         ) );
 
         $offset = 0;
@@ -197,6 +199,8 @@ class ZipySearch_Exporter {
             (int) get_post_meta( $product_id, 'total_sales', true ),   // qt_vendu
             $product_id,                                               // id_model
             max( 0, (int) $product->get_stock_quantity() ),            // stocks
+            (string) $product->get_sku(),                              // reference
+            $this->get_barcode( $product ),                            // barcode
         );
     }
 
@@ -265,6 +269,12 @@ class ZipySearch_Exporter {
             $color = $this->get_color( $parent );
         }
 
+        // SKU: variation SKU, fallback to parent SKU
+        $reference = $variation->get_sku();
+        if ( '' === $reference ) {
+            $reference = $parent->get_sku();
+        }
+
         return array(
             $product_name,                                                  // title
             $variation->get_permalink(),                                    // link
@@ -279,6 +289,8 @@ class ZipySearch_Exporter {
             (int) get_post_meta( $parent_id, 'total_sales', true ),         // qt_vendu
             $parent_id,                                                     // id_model
             max( 0, (int) $variation->get_stock_quantity() ),               // stocks
+            (string) $reference,                                            // reference
+            $this->get_barcode( $variation, $parent ),                      // barcode
         );
     }
 
@@ -448,6 +460,38 @@ class ZipySearch_Exporter {
         }
 
         return '';
+    }
+
+    /**
+     * Get product barcode (GTIN/UPC/EAN/ISBN)
+     *
+     * Mirrors the PrestaShop module's ean13/upc export field.
+     * Uses WooCommerce 9.2+ native global unique id, with fallbacks to
+     * the stored post meta and to the parent product for variations.
+     *
+     * @param WC_Product $product Product object.
+     * @param WC_Product $parent  Parent product (for variations).
+     * @return string
+     */
+    private function get_barcode( $product, $parent = null ) {
+        $barcode = '';
+
+        // WooCommerce 9.2+ native GTIN/UPC/EAN/ISBN field
+        if ( method_exists( $product, 'get_global_unique_id' ) ) {
+            $barcode = $product->get_global_unique_id();
+        }
+
+        // Fallback to stored post meta (older WC or third-party storage)
+        if ( empty( $barcode ) ) {
+            $barcode = get_post_meta( $product->get_id(), '_global_unique_id', true );
+        }
+
+        // Fallback to parent for variations without their own barcode
+        if ( empty( $barcode ) && $parent ) {
+            $barcode = $this->get_barcode( $parent );
+        }
+
+        return $barcode ? (string) $barcode : '';
     }
 
     /**

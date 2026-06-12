@@ -4,7 +4,7 @@ Tags: search, woocommerce, autocomplete, filters, analytics
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 WC requires at least: 8.0
 WC tested up to: 9.5
 License: GPL-2.0-or-later
@@ -95,6 +95,9 @@ By default, plugin settings are preserved when you uninstall to make reinstallat
 
 == Changelog ==
 
+= 1.0.1 =
+* Added - SKU (reference) and barcode (GTIN/UPC/EAN/ISBN) columns to the product export, matching the PrestaShop module
+
 = 1.0.0 =
 * Initial release
 * Product export via REST API
@@ -106,6 +109,9 @@ By default, plugin settings are preserved when you uninstall to make reinstallat
 * Block editor compatibility
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Adds SKU and barcode (GTIN) to the product export. Re-import your products to index the new fields.
 
 = 1.0.0 =
 Initial release of ZipySearch for WooCommerce.
