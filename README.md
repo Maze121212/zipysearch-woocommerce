@@ -277,6 +277,10 @@ Voir le texte complet de la licence : https://www.gnu.org/licenses/gpl-2.0.html
 
 ## Changelog
 
+### Version 1.0.1 (2026-06-12)
+
+- Ajout des champs `reference` (SKU) et `barcode` (GTIN/UPC/EAN/ISBN) dans l'export CSV, avec repli sur le produit parent pour les variations
+
 ### Version 1.0.0 (2025-01-27)
 
 - Version initiale
