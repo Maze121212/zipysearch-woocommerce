@@ -52,6 +52,13 @@
             }, 2000);
         }
 
+        // Confirm export token regeneration
+        $('#zipysearch-regenerate-token').on('click', function(e) {
+            if (!window.confirm(zipysearch_admin.confirmRegenerate)) {
+                e.preventDefault();
+            }
+        });
+
         // Toggle API key visibility
         $('#zipysearch-toggle-api-key').on('click', function(e) {
             e.preventDefault();

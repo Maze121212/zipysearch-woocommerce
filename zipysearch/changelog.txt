@@ -1,5 +1,11 @@
 *** ZipySearch Changelog ***
 
+2026-10-08 - version 1.0.2
+* Changed - WooCommerce declared as a required plugin (Requires Plugins header)
+* Changed - Timing-safe export token comparison
+* Changed - Admin JavaScript moved out of inline attributes
+* Changed - External services documented in readme.txt
+
 2026-06-12 - version 1.0.1
 * Added - SKU (reference) and barcode (GTIN/UPC/EAN/ISBN) columns in the CSV export, with parent fallback for variations (parity with PrestaShop 1.0.5)
 

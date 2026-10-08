@@ -1,13 +1,12 @@
-=== ZipySearch - Intelligent Search for WooCommerce ===
-Contributors: zipysearch
-Tags: search, woocommerce, autocomplete, filters, analytics
-Requires at least: 6.0
-Tested up to: 6.7
+=== ZipySearch ===
+Contributors: logiclic
+Tags: search, woocommerce, autocomplete, product search, filters
+Requires at least: 6.5
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
-WC requires at least: 8.0
-WC tested up to: 9.5
-License: GPL-2.0-or-later
+Requires Plugins: woocommerce
+Stable tag: 1.0.2
+License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Replace WooCommerce native search with ZipySearch featuring intelligent autocomplete, filters, and analytics.
@@ -35,10 +34,23 @@ ZipySearch is an intelligent search engine that replaces your WooCommerce native
 
 = Requirements =
 
-* WordPress 6.0 or higher
+* WordPress 6.5 or higher
 * WooCommerce 8.0 or higher
 * PHP 7.4 or higher
 * A ZipySearch account (sign up at https://search.zipybot.com)
+
+= External services =
+
+This plugin connects your store to ZipySearch, a hosted search service operated by ZipyBot (https://www.zipybot.com). A ZipySearch account is required: the search index, the autocomplete and the analytics run on ZipySearch servers, not on your WordPress site. Nothing is sent before you enter your ZipySearch Account ID and API Key in the plugin settings.
+
+The plugin uses the following services:
+
+* **Account configuration** (`https://search.zipybot.com/api/module/configure`) - When you save the plugin settings or regenerate the export token, the plugin sends your ZipySearch Account ID, your API Key, the product export URL of your store (including its secret token), your store domain name and the search input CSS selector. This lets ZipySearch import your catalog automatically.
+* **Product catalog import** - ZipySearch servers periodically download your product catalog from the export URL created by the plugin (`/wp-json/zipysearch/v1/export`, protected by a secret token). The export contains published product data only (title, description, link, price, sale price, image, category, brand, attributes, stock, SKU and GTIN). No customer or order data is included.
+* **Search widget** (`https://api-search.zipybot.com`) - When the widget is enabled, the ZipySearch widget script (`/widget/zipysearch.min.js`) is loaded from ZipySearch servers on your store's front-end pages. As visitors type in the search field, their search queries, selected filters, clicked products and an anonymous random session identifier are sent to ZipySearch to return results and build your search analytics. The widget stores this anonymous session identifier in the visitor's browser (local storage and a `zs_session` cookie).
+* **Conversion tracking** (`https://api-search.zipybot.com`) - When conversion tracking is enabled, the order confirmation page sends the order ID, the page URL and the anonymous session identifier to ZipySearch, so you can measure how search contributes to sales. No personal customer data (name, email, address, payment details) is sent. This can be turned off in the plugin settings.
+
+ZipySearch is provided by ZipyBot: [Terms of Service](https://search.zipybot.com/legal/cgv), [Privacy Policy](https://search.zipybot.com/legal/confidentialite).
 
 == Installation ==
 
@@ -52,7 +64,7 @@ ZipySearch is an intelligent search engine that replaces your WooCommerce native
 
 = Where do I get my Account ID and API Key? =
 
-Sign up for a ZipySearch account at https://search.zipybot.com. You'll find your credentials in the dashboard under Settings > API.
+Sign up for a ZipySearch account at https://search.zipybot.com. Your Account ID and API Key are shown in your ZipySearch dashboard.
 
 = How are my products exported? =
 
@@ -95,6 +107,12 @@ By default, plugin settings are preserved when you uninstall to make reinstallat
 
 == Changelog ==
 
+= 1.0.2 =
+* Changed - WooCommerce is now declared as a required plugin
+* Changed - Export token comparison uses a timing-safe check
+* Changed - Admin JavaScript moved out of inline attributes
+* Changed - Documented the external ZipySearch services in the readme
+
 = 1.0.1 =
 * Added - SKU (reference) and barcode (GTIN/UPC/EAN/ISBN) columns to the product export, matching the PrestaShop module
 
@@ -109,6 +127,9 @@ By default, plugin settings are preserved when you uninstall to make reinstallat
 * Block editor compatibility
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Maintenance release: compatibility and security hardening.
 
 = 1.0.1 =
 Adds SKU and barcode (GTIN) to the product export. Re-import your products to index the new fields.

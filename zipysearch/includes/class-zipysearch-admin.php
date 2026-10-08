@@ -222,7 +222,8 @@ class ZipySearch_Admin {
         );
 
         wp_localize_script( 'zipysearch-admin', 'zipysearch_admin', array(
-            'copied' => __( 'Copied!', 'zipysearch' ),
+            'copied'            => __( 'Copied!', 'zipysearch' ),
+            'confirmRegenerate' => __( 'Are you sure you want to regenerate the export token? The old URL will no longer work.', 'zipysearch' ),
         ) );
     }
 
@@ -332,7 +333,7 @@ class ZipySearch_Admin {
         <p style="margin-top: 10px;">
             <a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=zipysearch_regenerate_token' ), 'zipysearch_regenerate_token', '_wpnonce' ) ); ?>"
                class="button button-secondary"
-               onclick="return confirm('<?php esc_attr_e( 'Are you sure you want to regenerate the export token? The old URL will no longer work.', 'zipysearch' ); ?>');">
+               id="zipysearch-regenerate-token">
                 <?php esc_html_e( 'Regenerate Token', 'zipysearch' ); ?>
             </a>
         </p>

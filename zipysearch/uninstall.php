@@ -42,11 +42,13 @@ if ( defined( 'ZIPYSEARCH_REMOVE_ALL_DATA' ) && ZIPYSEARCH_REMOVE_ALL_DATA ) {
     );
 
     // For HPOS compatibility, also clean wc_orders_meta if it exists
-    if ( $wpdb->get_var( "SHOW TABLES LIKE '{$wpdb->prefix}wc_orders_meta'" ) ) {
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Cleanup only runs on uninstall
+    if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $wpdb->prefix . 'wc_orders_meta' ) ) ) ) {
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Cleanup only runs on uninstall
         $wpdb->query(
             $wpdb->prepare(
-                "DELETE FROM {$wpdb->prefix}wc_orders_meta WHERE meta_key = %s",
+                'DELETE FROM %i WHERE meta_key = %s',
+                $wpdb->prefix . 'wc_orders_meta',
                 '_zipysearch_tracked'
             )
         );

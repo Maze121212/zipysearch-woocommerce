@@ -113,7 +113,7 @@ class ZipySearch {
         $token       = $request->get_param( 'token' );
         $valid_token = get_option( 'zipysearch_export_token' );
 
-        if ( empty( $token ) || empty( $valid_token ) || $token !== $valid_token ) {
+        if ( empty( $token ) || empty( $valid_token ) || ! is_string( $token ) || ! hash_equals( $valid_token, $token ) ) {
             return new WP_Error(
                 'rest_forbidden',
                 __( 'Invalid token.', 'zipysearch' ),

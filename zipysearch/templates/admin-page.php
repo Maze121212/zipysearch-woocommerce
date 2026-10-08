@@ -12,20 +12,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <div class="wrap zipysearch-admin">
     <h1>
-        <img src="<?php echo esc_url( ZIPYSEARCH_PLUGIN_URL . 'assets/images/logo.svg' ); ?>" alt="ZipySearch" class="zipysearch-logo" onerror="this.style.display='none'" />
         <?php esc_html_e( 'ZipySearch Settings', 'zipysearch' ); ?>
     </h1>
 
     <?php
-    // Show notices
-    if ( isset( $_GET['settings-updated'] ) && 'true' === $_GET['settings-updated'] ) :
+    // Show notices (read-only flags set by WordPress redirects, no data is processed)
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+    if ( isset( $_GET['settings-updated'] ) && 'true' === sanitize_text_field( wp_unslash( $_GET['settings-updated'] ) ) ) :
         ?>
         <div class="notice notice-success is-dismissible">
             <p><?php esc_html_e( 'Settings saved and synchronized with ZipySearch.', 'zipysearch' ); ?></p>
         </div>
     <?php endif; ?>
 
-    <?php if ( isset( $_GET['token-regenerated'] ) && '1' === $_GET['token-regenerated'] ) : ?>
+    <?php
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+    if ( isset( $_GET['token-regenerated'] ) && '1' === sanitize_text_field( wp_unslash( $_GET['token-regenerated'] ) ) ) :
+        ?>
         <div class="notice notice-success is-dismissible">
             <p><?php esc_html_e( 'Export token regenerated successfully.', 'zipysearch' ); ?></p>
         </div>
@@ -40,7 +43,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                 printf(
                     /* translators: %s: Link to ZipySearch registration */
                     esc_html__( 'Create your free account on %s. A free plan with 10,000 searches/month is included.', 'zipysearch' ),
-                    '<a href="https://search.zipybot.com/register" target="_blank">ZipySearch</a>'
+                    '<a href="https://search.zipybot.com/register" target="_blank" rel="noopener noreferrer">ZipySearch</a>'
                 );
                 ?>
             </li>
@@ -49,7 +52,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                 printf(
                     /* translators: %s: Link to ZipySearch dashboard */
                     esc_html__( 'Log in to your %s to get your Account ID and API Key.', 'zipysearch' ),
-                    '<a href="https://search.zipybot.com" target="_blank">ZipySearch dashboard</a>'
+                    '<a href="https://search.zipybot.com" target="_blank" rel="noopener noreferrer">ZipySearch dashboard</a>'
                 );
                 ?>
             </li>
@@ -76,7 +79,7 @@ if ( ! defined( 'ABSPATH' ) ) {
             printf(
                 /* translators: %s: Link to documentation */
                 esc_html__( 'Check our %s for detailed instructions and troubleshooting.', 'zipysearch' ),
-                '<a href="https://docs.zipybot.com/zipysearch" target="_blank">' . esc_html__( 'documentation', 'zipysearch' ) . '</a>'
+                '<a href="https://github.com/Maze121212/zipysearch-woocommerce#readme" target="_blank" rel="noopener noreferrer">' . esc_html__( 'documentation', 'zipysearch' ) . '</a>'
             );
             ?>
         </p>
